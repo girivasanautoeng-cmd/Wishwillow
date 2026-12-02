@@ -35,7 +35,7 @@ Deno.serve(async (req) => {
       occasion: String(occasion || "Just because").slice(0, 40),
       message: message.trim(),
       channel,
-      destination: destination.trim(),
+      destination: channel === "sms" ? destination.replace(/[\\s()-]/g, "") : destination.trim(),
       scheduled_at: when.toISOString(),
       consent: true,
       status: "pending",
